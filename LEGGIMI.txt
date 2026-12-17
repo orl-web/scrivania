@@ -1,4 +1,4 @@
-SCRIVANIA 0.2.0-alpha  -  versione di prova
+SCRIVANIA 0.2.1-alpha  -  versione di prova
 
 Che cos'è
 Un assistente per mettere ordine nei file. Regole fisse:

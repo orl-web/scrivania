@@ -2,7 +2,7 @@
 
 Un assistente per mettere ordine nei file, con una regola semplice: **non cambia niente senza la tua approvazione, e conserva una copia di ogni versione.**
 
-> Versione 0.2.0-alpha, solo per provare. Non usarla su dati insostituibili senza un'altra copia.
+> Versione 0.2.1-alpha, solo per provare. Non usarla su dati insostituibili senza un'altra copia.
 
 ## Le regole
 
@@ -16,22 +16,23 @@ Un assistente per mettere ordine nei file, con una regola semplice: **non cambia
 
 **Sul telefono o sul computer, dal browser:** apri l'indirizzo della versione online (vedi *Releases* o la sezione Pages del repository) e scegli "Installa app" / "Aggiungi a schermata Home".
 
-**Sul computer, senza internet:** scarica `scrivania-0.2.0-alpha-web.zip` dalle *Releases*, estrai, doppio clic su `avvia.bat` (serve [Node.js](https://nodejs.org)). Da riga di comando: `npm start`.
+**Sul computer, senza internet:** scarica `scrivania-0.2.1-alpha-web.zip` dalle *Releases*, estrai, doppio clic su `avvia.bat` (serve [Node.js](https://nodejs.org)). Da riga di comando: `npm start`.
 
 Alla prima apertura scegli dove lavora:
 - **Spazio dell'app**: archivio privato nel browser, funziona ovunque, senza rischi per i tuoi file.
 - **Cartella del computer** (Chrome/Edge su PC): lavora su file veri. Usa una cartella di prova.
 
-## Cosa fa la 0.2.0-alpha
+## Cosa fa la 0.2.1-alpha
 
 - Trascini o scegli file: finiscono in `Inbox` come proposte da approvare.
 - "Controlla Inbox" propone dove spostarli, con regole per estensione e il motivo mostrato. Per i file sconosciuti chiede a te tra alcune opzioni.
 - Navigazione file, modifica dei file di testo, scarica, sposta, elimina: tutto via proposta.
 - Mascotte pixel che si ferma da sola dopo 2 minuti senza interazioni.
+- **Pulsante sempre visibile**: un'icona trascinabile ovunque oppure una barra sul bordo (scorri verso l'interno per aprire il menu, trascinala per spostarla o cambiare lato). La posizione si ricorda. Dentro il menu scegli tra icona e barra e puoi rimetterla al posto.
 
 ## Limiti noti
 
-- È una web app (PWA), non un programma nativo: nessun APK né exe in questa versione.
+- È una web app (PWA), non un programma nativo: nessun APK né exe in questa versione. Per questo il pulsante resta visibile solo finché l'app è aperta: non può stare sopra altre app o sul desktop (serve una versione nativa).
 - La modalità "cartella del computer" e la condivisione da altre app Android (`Condividi → Scrivania`) non sono state provate su dispositivi reali.
 - Le copie stanno in una cartella nascosta `.scrivania` dentro l'archivio scelto: se la elimini a mano, le copie sono perse.
 - La garanzia di approvazione è architetturale (un solo punto del codice può scrivere, verificato dai test), non un blocco del sistema operativo: un altro programma sul tuo computer può comunque toccare quei file.
@@ -40,7 +41,7 @@ Alla prima apertura scegli dove lavora:
 ## Sviluppo
 
 ```
-npm test      # 22 test: approvazione, versioni, conservazione, percorsi, invarianti
+npm test      # 25 test: approvazione, versioni, conservazione, percorsi, invarianti
 npm start     # http://localhost:8040
 npm run icone # rigenera le icone
 ```

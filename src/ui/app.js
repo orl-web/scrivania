@@ -1,8 +1,9 @@
 import { MAX_GIORNI, MIN_GIORNI, PRESET, REGOLE, Scrivania, TESTO, estensioneDi, nomeDi, unisci } from '../core/index.js';
 import { archivioSalvato, dimentica, haCartelle, haSpazioApp, riattivaCartella, scegliCartella, usaSpazioApp } from './apertura.js';
+import { creaGalleggiante } from './galleggiante.js';
 import { creaMascotte } from './mascotte.js';
 
-const VERSIONE = '0.2.0-alpha';
+const VERSIONE = '0.2.1-alpha';
 const radice = document.getElementById('app');
 const canvas = document.createElement('canvas');
 canvas.className = 'mascotte';
@@ -12,6 +13,12 @@ const S = { sc: null, vista: 'scrivania', dir: '', filtro: '', attesa: [], dubbi
 const VISTE = [['scrivania', 'Scrivania'], ['file', 'File'], ['versioni', 'Versioni'], ['registro', 'Registro'], ['impostazioni', 'Impostazioni']];
 const ETICHETTE = { sposta: 'Sposta', elimina: 'Elimina', modifica: 'Modifica', crea: 'Aggiungi', ripristina: 'Ripristina' };
 const ORIGINI = { regola: 'Regola automatica', utente: 'Richiesta tua', agente: 'Agente' };
+
+const galleggiante = creaGalleggiante({
+  voci: () => (S.sc ? VISTE.map(([id, nome]) => ({ id, nome, attiva: id === S.vista, badge: id === 'scrivania' ? S.attesa.length : 0 })) : []),
+  scegli: (id) => { S.vista = id; render(); },
+  azioni: () => (S.sc ? [{ nome: 'Controlla Inbox', fn: () => protetto(() => controlla()) }] : []),
+});
 
 // ---- utilità -------------------------------------------------------------
 function h(tag, attrs = {}, ...figli) {
@@ -319,6 +326,7 @@ function schermataIniziale() {
 let versioneRender = 0;
 async function render() {
   const mia = ++versioneRender;
+  galleggiante.aggiorna();
   if (!S.sc) { schermataIniziale(); return; }
   inRender = true;
   const costruita = await protetto(() => VISTA[S.vista]());
@@ -328,7 +336,7 @@ async function render() {
   if (S.vista === 'scrivania' && !['lavora', 'dorme'].includes(mascotte.stato)) {
     mascotte.imposta(S.attesa.length || S.dubbi.length ? 'dubbio' : 'riposo');
   }
-  radice.replaceChildren(
+  radice.replaceChildren(...[
     h('header', { class: 'testata' },
       h('strong', { class: 'marchio' }, 'Scrivania'),
       h('span', { class: 'garanzia' }, 'Nessuna modifica senza la tua approvazione'),
@@ -338,7 +346,7 @@ async function render() {
     h('nav', { class: 'barra' }, VISTE.map(([id, nome]) => h('button', {
       class: id === S.vista ? 'attiva' : '',
       onclick: () => { S.vista = id; render(); },
-    }, nome, id === 'scrivania' && S.attesa.length ? h('span', { class: 'badge' }, S.attesa.length) : null))));
+    }, nome, id === 'scrivania' && S.attesa.length ? h('span', { class: 'badge' }, S.attesa.length) : null)))].filter(Boolean));
 }
 
 async function apri(archivio) {
