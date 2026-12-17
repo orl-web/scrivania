@@ -3,7 +3,7 @@ import { archivioSalvato, dimentica, haCartelle, haSpazioApp, riattivaCartella, 
 import { creaGalleggiante } from './galleggiante.js';
 import { creaMascotte } from './mascotte.js';
 
-const VERSIONE = '0.3.0-alpha';
+const VERSIONE = '0.3.1-alpha';
 const radice = document.getElementById('app');
 const canvas = document.createElement('canvas');
 canvas.className = 'mascotte';

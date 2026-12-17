@@ -106,3 +106,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .6); }
 .cassetto-voci button.attiva { background: var(--accento); border-color: var(--accento); color: var(--accento-testo); font-weight: 600; }
 .cassetto-aspetto { border-top: 1px solid var(--linea); padding-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .cassetto, .cassetto-fondo { transition: none; } }
+
+/* app native: lasciare spazio alla barra di stato e al bordo dello schermo */
+.testata { padding-top: calc(14px + env(safe-area-inset-top)); padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+.iniziale { padding-top: calc(32px + env(safe-area-inset-top)); }

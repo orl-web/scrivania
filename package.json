@@ -1,6 +1,6 @@
 {
   "name": "scrivania",
-  "version": "0.3.0-alpha",
+  "version": "0.3.1-alpha",
   "private": true,
   "type": "module",
   "description": "Assistente per organizzare file: nessuna modifica senza approvazione, copia di ogni versione, rollback.",

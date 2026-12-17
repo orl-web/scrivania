@@ -29,7 +29,8 @@ async function salva(k, v) {
   });
 }
 
-export const haCartelle = () => 'showDirectoryPicker' in window;
+// Nel WebView dell'app Android il selettore di cartelle esiste ma si interrompe subito: lo si nasconde.
+export const haCartelle = () => 'showDirectoryPicker' in window && !window.Capacitor?.isNativePlatform?.();
 export const haSpazioApp = () => !!(navigator.storage && navigator.storage.getDirectory);
 
 export async function usaSpazioApp() {

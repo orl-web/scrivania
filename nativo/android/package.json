@@ -1,6 +1,6 @@
 {
   "name": "scrivania-android",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "App Android di Scrivania (Capacitor): incorpora la cartella www/ del repo",
   "scripts": {

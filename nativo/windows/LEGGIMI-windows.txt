@@ -1,4 +1,4 @@
-SCRIVANIA per Windows - versione di prova 0.3.0-alpha
+SCRIVANIA per Windows - versione di prova 0.3.1-alpha
 
 1. Estrai questa cartella ovunque e fai doppio clic su scrivania.exe.
 2. Se Windows mostra "Windows ha protetto il PC": l'app non e' firmata. Scegli "Ulteriori informazioni" e poi "Esegui comunque".
