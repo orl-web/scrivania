@@ -1,0 +1,12 @@
+{
+  "name": "scrivania",
+  "version": "0.2.0-alpha",
+  "private": true,
+  "type": "module",
+  "description": "Assistente per organizzare file: nessuna modifica senza approvazione, copia di ogni versione, rollback.",
+  "scripts": {
+    "start": "node tools/serve.mjs 8040",
+    "test": "node --test \"test/*.test.mjs\"",
+    "icone": "node tools/icone.mjs"
+  }
+}

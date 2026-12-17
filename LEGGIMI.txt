@@ -1,0 +1,26 @@
+SCRIVANIA 0.2.0-alpha  -  versione di prova
+
+Che cos'è
+Un assistente per mettere ordine nei file. Regole fisse:
+  1. Non crea, modifica, sposta o elimina NIENTE senza la tua approvazione, proposta per proposta.
+  2. Prima di ogni cambiamento copia e verifica la versione attuale.
+  3. Le copie si conservano da 1 giorno a 1 anno (scegli tu, in Versioni) e puoi tornare indietro.
+  4. Ogni azione finisce nel Registro, con data e ora.
+
+Su PC (Windows)
+  1. Estrai tutta la cartella dallo zip.
+  2. Doppio clic su avvia.bat (serve Node.js, https://nodejs.org).
+  3. Si apre il browser su http://localhost:8040
+  4. Con Chrome o Edge puoi scegliere una cartella vera del computer. Usa una cartella DI PROVA,
+     non l'intero Documenti. Oppure usa "Prova nello spazio dell'app" (privato, senza rischi).
+
+Su telefono
+  Apri l'indirizzo della versione online (vedi README del progetto su GitHub) nel browser e scegli
+  "Aggiungi a schermata Home" / "Installa app". Sul telefono si lavora nello spazio privato dell'app:
+  aggiungi file con il pulsante o, su Android con l'app installata, con "Condividi".
+
+Limiti di questa versione di prova
+  - E' una web app (PWA), non un programma nativo.
+  - Le copie di sicurezza stanno nella cartella nascosta .scrivania dentro l'archivio scelto:
+    se cancelli a mano quella cartella, le copie si perdono.
+  - Non usarla ancora su dati insostituibili senza un'altra copia.

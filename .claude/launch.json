@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "scrivania",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve.mjs", "8040"],
+      "port": 8040
+    }
+  ]
+}

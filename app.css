@@ -1,0 +1,81 @@
+:root {
+  --sfondo: #14171c; --carta: #1b2027; --carta2: #232a33; --linea: #2e3641;
+  --testo: #e8ecf1; --dim: #9aa6b4; --debole: #6c7886;
+  --accento: #4cc9a0; --accento-testo: #07201a; --pericolo: #ff6b6b; --avviso: #f2c94c;
+  --raggio: 12px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--sfondo); color: var(--testo); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { min-height: 100vh; min-height: 100dvh; }
+#app { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; max-width: 880px; margin: 0 auto; }
+main { flex: 1; padding: 0 16px 96px; }
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.2; }
+h2 { font-size: 1.15rem; } h3 { font-size: 1rem; }
+p { margin: 0 0 10px; }
+button, .bottone {
+  font: inherit; color: var(--testo); background: var(--carta2); border: 1px solid var(--linea);
+  border-radius: 10px; padding: 9px 14px; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; gap: 6px;
+}
+button:hover, .bottone:hover { border-color: var(--debole); }
+button.primario { background: var(--accento); border-color: var(--accento); color: var(--accento-testo); font-weight: 600; }
+button.pericolo { color: var(--pericolo); }
+button.grande { width: 100%; justify-content: center; padding: 14px; font-size: 1.05rem; }
+button.link { background: none; border: none; padding: 2px 4px; min-height: 0; color: var(--accento); }
+.bottone input, .zona input { display: none; }
+input[type=number], textarea { font: inherit; color: var(--testo); background: var(--carta2); border: 1px solid var(--linea); border-radius: 10px; padding: 8px 10px; }
+input[type=number] { width: 84px; }
+input[type=range] { flex: 1; min-width: 120px; accent-color: var(--accento); }
+textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+
+.testata { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 14px 16px 10px; }
+.marchio { font-size: 1.2rem; }
+.garanzia { color: var(--accento); font-size: .85rem; }
+.archivio { margin-left: auto; color: var(--debole); font-size: .8rem; }
+.avviso { margin: 0 16px 8px; padding: 10px 14px; border-radius: 10px; background: var(--carta2); border-left: 4px solid var(--accento); }
+.avviso.errore { border-left-color: var(--pericolo); }
+
+.palco { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0 4px; }
+.mascotte { width: min(320px, 80vw); height: auto; image-rendering: pixelated; }
+.fumetto { background: var(--carta); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 14px; max-width: 520px; text-align: center; color: var(--dim); }
+.zona { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px 16px; margin: 12px 0; border: 2px dashed var(--linea); border-radius: var(--raggio); color: var(--dim); cursor: pointer; text-align: center; }
+.zona strong { color: var(--testo); }
+.zona.sopra { border-color: var(--accento); background: rgba(76, 201, 160, .06); }
+.riga { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+.riga.spazio { justify-content: space-between; }
+.azioni { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.azioni.piccole button { min-height: 32px; padding: 4px 10px; font-size: .85rem; }
+.vuoto, .nota { color: var(--debole); font-size: .9rem; }
+
+.carta, .scheda { background: var(--carta); border: 1px solid var(--linea); border-radius: var(--raggio); padding: 14px; margin: 10px 0; }
+.carta-testa { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; font-size: .8rem; }
+.tipo { background: var(--carta2); padding: 2px 10px; border-radius: 999px; font-weight: 700; color: var(--accento); }
+.carta.elimina .tipo { color: var(--pericolo); }
+.carta.modifica .tipo, .carta.ripristina .tipo { color: var(--avviso); }
+.origine { color: var(--debole); }
+.conf { margin-left: auto; color: var(--dim); }
+.riepilogo { font-weight: 600; word-break: break-word; }
+.motivo { color: var(--dim); font-size: .9rem; }
+.sicurezza { color: var(--debole); font-size: .85rem; }
+
+.elenco { list-style: none; padding: 0; margin: 8px 0; border: 1px solid var(--linea); border-radius: var(--raggio); overflow: hidden; }
+.voce { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 10px 14px; background: var(--carta); border-bottom: 1px solid var(--linea); }
+.voce:last-child { border-bottom: none; }
+.voce .nome { flex: 1; min-width: 140px; word-break: break-all; text-align: left; }
+.voce .meta { color: var(--debole); font-size: .8rem; }
+.mig { color: var(--debole); }
+.preset { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.registro .evento { font-size: .75rem; padding: 1px 8px; border-radius: 999px; background: var(--carta2); color: var(--dim); }
+.registro .evento.eseguita { color: var(--accento); }
+.registro .evento.fallita, .registro .evento.rifiutata { color: var(--pericolo); }
+
+.barra { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: rgba(20, 23, 28, .96); border-top: 1px solid var(--linea); backdrop-filter: blur(8px); }
+.barra button { flex: 1; max-width: 160px; justify-content: center; position: relative; padding: 8px 4px; font-size: .85rem; }
+.barra button.attiva { background: var(--accento); border-color: var(--accento); color: var(--accento-testo); font-weight: 600; }
+.badge { background: var(--pericolo); color: #fff; border-radius: 999px; font-size: .7rem; padding: 0 6px; margin-left: 4px; }
+
+.iniziale { display: flex; flex-direction: column; gap: 12px; align-items: center; padding: 32px 20px; text-align: center; max-width: 520px; margin: 0 auto; }
+.iniziale p { color: var(--dim); }
+dialog { background: var(--carta); color: var(--testo); border: 1px solid var(--linea); border-radius: var(--raggio); width: min(640px, 94vw); padding: 16px; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.caricamento { padding: 24px; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }

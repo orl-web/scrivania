@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.*
+# documenti di pianificazione personali: restano solo sul computer
+SPEC-*.md
+AUTOAPPRENDIMENTO-*.md
