@@ -1,0 +1,14 @@
+{
+  "name": "scrivania-windows",
+  "version": "0.3.0",
+  "private": true,
+  "description": "App Windows di Scrivania (Tauri): incorpora la cartella www/ del repo",
+  "scripts": {
+    "prepara": "node ../../tools/prepara-www.mjs",
+    "build": "npm run prepara && tauri build --no-bundle",
+    "dev": "npm run prepara && tauri dev"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

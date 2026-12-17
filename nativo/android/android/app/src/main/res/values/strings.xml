@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Scrivania</string>
+    <string name="title_activity_main">Scrivania</string>
+    <string name="package_name">app.scrivania.prova</string>
+    <string name="custom_url_scheme">app.scrivania.prova</string>
+</resources>

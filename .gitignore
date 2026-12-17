@@ -5,3 +5,15 @@ dist/
 # documenti di pianificazione personali: restano solo sul computer
 SPEC-*.md
 AUTOAPPRENDIMENTO-*.md
+www/
+nativo/**/node_modules/
+nativo/windows/src-tauri/target/
+nativo/windows/src-tauri/gen/
+nativo/android/android/build/
+nativo/android/android/.gradle/
+nativo/android/android/app/build/
+nativo/android/android/local.properties
+nativo/android/android/app/src/main/assets/public/
+nativo/android/android/app/src/main/assets/capacitor.config.json
+nativo/android/android/app/src/main/assets/capacitor.plugins.json
+nativo/windows/build.log

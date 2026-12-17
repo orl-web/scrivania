@@ -1,0 +1,9 @@
+SCRIVANIA per Windows - versione di prova 0.3.0-alpha
+
+1. Estrai questa cartella ovunque e fai doppio clic su scrivania.exe.
+2. Se Windows mostra "Windows ha protetto il PC": l'app non e' firmata. Scegli "Ulteriori informazioni" e poi "Esegui comunque".
+3. Alla prima apertura scegli "Prova nello spazio dell'app" (privato, senza rischi) oppure "Scegli una cartella del computer" (usa una cartella di prova).
+4. Il pulsante tondo con il volto della mascotte resta sempre visibile: trascinalo dove vuoi. Toccandolo si apre il menu, dove puoi scegliere la barra laterale e attivare "Sempre in primo piano".
+
+Regole: niente viene creato, modificato, spostato o eliminato senza la tua approvazione; di ogni versione resta una copia (da 1 giorno a 1 anno, scelta in "Versioni").
+Se all'avvio non si apre nulla serve Microsoft Edge WebView2 (https://developer.microsoft.com/microsoft-edge/webview2).

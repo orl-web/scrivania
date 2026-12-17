@@ -3,7 +3,7 @@ import { archivioSalvato, dimentica, haCartelle, haSpazioApp, riattivaCartella, 
 import { creaGalleggiante } from './galleggiante.js';
 import { creaMascotte } from './mascotte.js';
 
-const VERSIONE = '0.2.1-alpha';
+const VERSIONE = '0.3.0-alpha';
 const radice = document.getElementById('app');
 const canvas = document.createElement('canvas');
 canvas.className = 'mascotte';
@@ -17,7 +17,10 @@ const ORIGINI = { regola: 'Regola automatica', utente: 'Richiesta tua', agente: 
 const galleggiante = creaGalleggiante({
   voci: () => (S.sc ? VISTE.map(([id, nome]) => ({ id, nome, attiva: id === S.vista, badge: id === 'scrivania' ? S.attesa.length : 0 })) : []),
   scegli: (id) => { S.vista = id; render(); },
-  azioni: () => (S.sc ? [{ nome: 'Controlla Inbox', fn: () => protetto(() => controlla()) }] : []),
+  azioni: () => [
+    ...(S.sc ? [{ nome: 'Controlla Inbox', fn: () => protetto(() => controlla()) }] : []),
+    ...(finestraNativa() ? [{ nome: inPrimoPiano ? 'Sempre in primo piano: sì' : 'Sempre in primo piano: no', fn: () => impostaPrimoPiano(!inPrimoPiano) }] : []),
+  ],
 });
 
 // ---- utilità -------------------------------------------------------------
@@ -43,13 +46,40 @@ function dillo(testo, tipo = 'ok') {
   dillo.t = setTimeout(() => { S.avviso = null; render(); }, 6000);
 }
 
-function scarica(bytes, nome) {
+const aBase64 = (bytes) => {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+
+// Nell'app Android il download da browser non esiste: si salva in una cartella temporanea e si apre "Condividi".
+async function scarica(bytes, nome) {
+  const P = window.Capacitor?.Plugins;
+  if (window.Capacitor?.isNativePlatform?.() && P?.Filesystem && P?.Share) {
+    try {
+      const { uri } = await P.Filesystem.writeFile({ path: nome, data: aBase64(bytes), directory: 'CACHE' });
+      await P.Share.share({ title: nome, url: uri, dialogTitle: 'Salva o invia il file' });
+      return;
+    } catch (e) {
+      if (/cancel/i.test(String(e?.message))) return;
+      dillo(`Non riesco a condividere il file: ${e?.message || e}`, 'errore');
+      return;
+    }
+  }
   const url = URL.createObjectURL(new Blob([bytes]));
   const a = h('a', { href: url, download: nome });
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+// App per Windows (Tauri): finestra sempre in primo piano, a scelta.
+const finestraNativa = () => window.__TAURI__?.window?.getCurrentWindow?.();
+let inPrimoPiano = localStorage.getItem('scrivania.inPrimoPiano') === '1';
+async function impostaPrimoPiano(si) {
+  try { await finestraNativa().setAlwaysOnTop(si); inPrimoPiano = si; localStorage.setItem('scrivania.inPrimoPiano', si ? '1' : '0'); galleggiante.aggiorna(); }
+  catch (e) { dillo(`Non riesco a cambiare la finestra: ${e?.message || e}`, 'errore'); }
 }
 
 let inRender = false;
@@ -371,6 +401,7 @@ async function condiviso() {
 }
 
 (async () => {
+  if (finestraNativa() && inPrimoPiano) impostaPrimoPiano(true);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Finestra principale: solo le funzioni della finestra, nessun accesso ai file dal lato nativo",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:window:allow-set-always-on-top"]
+}

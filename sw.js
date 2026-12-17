@@ -1,5 +1,5 @@
 // Service worker: funzionamento senza rete e ricezione dei file condivisi da altre app (Android).
-const CACHE = 'scrivania-0.2.1-alpha';
+const CACHE = 'scrivania-0.3.0-alpha';
 const FILE = [
   './', 'index.html', 'app.css', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',

@@ -2,7 +2,7 @@
 
 Un assistente per mettere ordine nei file, con una regola semplice: **non cambia niente senza la tua approvazione, e conserva una copia di ogni versione.**
 
-> Versione 0.2.1-alpha, solo per provare. Non usarla su dati insostituibili senza un'altra copia.
+> Versione 0.3.0-alpha, solo per provare. Non usarla su dati insostituibili senza un'altra copia.
 
 ## Le regole
 
@@ -16,13 +16,22 @@ Un assistente per mettere ordine nei file, con una regola semplice: **non cambia
 
 **Sul telefono o sul computer, dal browser:** apri l'indirizzo della versione online (vedi *Releases* o la sezione Pages del repository) e scegli "Installa app" / "Aggiungi a schermata Home".
 
-**Sul computer, senza internet:** scarica `scrivania-0.2.1-alpha-web.zip` dalle *Releases*, estrai, doppio clic su `avvia.bat` (serve [Node.js](https://nodejs.org)). Da riga di comando: `npm start`.
+**Sul computer, senza internet:** scarica `scrivania-0.3.0-alpha-web.zip` dalle *Releases*, estrai, doppio clic su `avvia.bat` (serve [Node.js](https://nodejs.org)). Da riga di comando: `npm start`.
 
 Alla prima apertura scegli dove lavora:
 - **Spazio dell'app**: archivio privato nel browser, funziona ovunque, senza rischi per i tuoi file.
 - **Cartella del computer** (Chrome/Edge su PC): lavora su file veri. Usa una cartella di prova.
 
-## Cosa fa la 0.2.1-alpha
+## App native (per provare sui dispositivi)
+
+Stesso codice dell'app web, dentro un involucro nativo. Sono versioni di prova, non firmate.
+
+- **Windows** (`scrivania-windows-0.3.0-alpha.zip`, circa 3 MB): estrai e avvia `scrivania.exe`. Usa WebView2 (già presente su Windows 10/11 aggiornati). Funziona su una cartella vera del computer e ha l'opzione **Sempre in primo piano** nel menu. Windows può mostrare un avviso SmartScreen perché l'app non è firmata: "Ulteriori informazioni → Esegui comunque".
+- **Android** (`scrivania-android-prova.apk`): copialo sul telefono e aprilo; Android chiederà di consentire l'installazione da questa fonte. Lavora nello spazio privato dell'app e il pulsante "Scarica" apre il menu Condividi. L'APK è costruito da GitHub Actions (workflow *App Android*).
+
+Come si costruiscono: `nativo/windows` (Tauri, `npm run build`) e `nativo/android` (Capacitor + Gradle); entrambi incorporano la cartella `www/` generata da `node tools/prepara-www.mjs`.
+
+## Cosa fa la 0.3.0-alpha
 
 - Trascini o scegli file: finiscono in `Inbox` come proposte da approvare.
 - "Controlla Inbox" propone dove spostarli, con regole per estensione e il motivo mostrato. Per i file sconosciuti chiede a te tra alcune opzioni.
@@ -32,7 +41,8 @@ Alla prima apertura scegli dove lavora:
 
 ## Limiti noti
 
-- È una web app (PWA), non un programma nativo: nessun APK né exe in questa versione. Per questo il pulsante resta visibile solo finché l'app è aperta: non può stare sopra altre app o sul desktop (serve una versione nativa).
+- Le app native sono involucri dell'app web: niente firma, niente aggiornamenti automatici. Il pulsante resta dentro la finestra dell'app: su Windows puoi tenere la finestra sempre in primo piano, ma non c'è ancora una bolla sopra altre app (su Android richiederebbe un permesso e codice nativo dedicato).
+- Android: niente scelta di cartelle del telefono (il WebView non la offre), solo lo spazio privato dell'app; la condivisione verso Scrivania da altre app non è ancora collegata nella versione nativa.
 - La modalità "cartella del computer" e la condivisione da altre app Android (`Condividi → Scrivania`) non sono state provate su dispositivi reali.
 - Le copie stanno in una cartella nascosta `.scrivania` dentro l'archivio scelto: se la elimini a mano, le copie sono perse.
 - La garanzia di approvazione è architetturale (un solo punto del codice può scrivere, verificato dai test), non un blocco del sistema operativo: un altro programma sul tuo computer può comunque toccare quei file.

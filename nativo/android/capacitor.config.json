@@ -1,0 +1,9 @@
+{
+  "appId": "app.scrivania.prova",
+  "appName": "Scrivania",
+  "webDir": "../../www",
+  "backgroundColor": "#14171c",
+  "android": {
+    "allowMixedContent": false
+  }
+}
